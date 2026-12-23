@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Questions and support
+    url: https://github.com/Rodent-code/telegram-builder-community/discussions
+    about: Ask questions and get community support.
+
+  - name: Ideas and feedback
+    url: https://github.com/Rodent-code/telegram-builder-community/discussions
+    about: Suggest features, improvements and share feedback.
+
+  - name: Public roadmap
+    url: https://github.com/users/Rodent-code/projects/1
+    about: Explore planned features and development progress.

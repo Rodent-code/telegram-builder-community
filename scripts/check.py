@@ -9,6 +9,7 @@ if __package__:
         translations,
         assets,
         issue_forms,
+        privacy,
     )
 else:
     from qa import (
@@ -17,6 +18,7 @@ else:
         translations,
         assets,
         issue_forms,
+        privacy,
     )
 
 
@@ -28,6 +30,7 @@ CHECKS = (
     ("Translation Checker", translations.check),
     ("Asset Checker", assets.check),
     ("YAML Checker", issue_forms.check),
+    ("Privacy Checker", privacy.check),
 )
 
 

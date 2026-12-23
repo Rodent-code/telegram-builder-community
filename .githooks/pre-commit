@@ -1,0 +1,47 @@
+#!/bin/sh
+
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "=== PRE-COMMIT CHECK ==="
+
+echo "--- Staged whitespace check ---"
+git diff --cached --check
+
+echo "--- Staged privacy check ---"
+
+python - <<'PY'
+from pathlib import Path
+from scripts.qa.privacy import check
+
+errors = check(Path.cwd(), staged=True)
+
+for error in errors:
+    print("[REVIEW]", error)
+
+print("Findings:", len(errors))
+print("Result:", "FAIL" if errors else "PASS")
+
+raise SystemExit(1 if errors else 0)
+PY
+
+echo "--- Working tree consistency ---"
+
+if ! git diff --quiet; then
+    echo "[ERROR] Unstaged tracked changes detected."
+    exit 1
+fi
+
+if [ -n "$(git ls-files --others --exclude-standard)" ]; then
+    echo "[ERROR] Untracked files detected."
+    exit 1
+fi
+
+echo "--- Community QA ---"
+python -m scripts.check
+
+echo "--- Automated tests ---"
+python -m unittest discover
+
+echo "=== PRE-COMMIT: PASS ==="

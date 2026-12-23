@@ -35,6 +35,71 @@ class TestIssueForms(QATestCase):
                 yaml.safe_dump(self.form),
             )
 
+        self.config = {
+            "blank_issues_enabled": False,
+            "contact_links": [
+                {
+                    "name": "Support",
+                    "url": "https://example.invalid",
+                    "about": "Community support",
+                },
+            ],
+        }
+
+        self.write(
+            issue_forms.CONFIG_FILE,
+            yaml.safe_dump(self.config),
+        )
+
+    def test_valid_config(self):
+        self.assertEqual(
+            issue_forms.validate_config(self.config),
+            [],
+        )
+
+    def test_invalid_config_root(self):
+        self.assertTrue(
+            issue_forms.validate_config([])
+        )
+
+    def test_blank_issues_enabled(self):
+        self.config["blank_issues_enabled"] = True
+        self.assertTrue(
+            issue_forms.validate_config(self.config)
+        )
+
+    def test_empty_contact_links(self):
+        self.config["contact_links"] = []
+        self.assertTrue(
+            issue_forms.validate_config(self.config)
+        )
+
+    def test_invalid_contact_link(self):
+        self.config["contact_links"] = ["invalid"]
+        self.assertTrue(
+            issue_forms.validate_config(self.config)
+        )
+
+    def test_missing_contact_name(self):
+        del self.config["contact_links"][0]["name"]
+        self.assertTrue(
+            issue_forms.validate_config(self.config)
+        )
+
+    def test_invalid_contact_url(self):
+        self.config["contact_links"][0]["url"] = "invalid"
+        self.assertTrue(
+            issue_forms.validate_config(self.config)
+        )
+
+    def test_missing_config(self):
+        (self.root / issue_forms.CONFIG_FILE).unlink()
+        self.assertTrue(issue_forms.check(self.root))
+
+    def test_invalid_config_yaml(self):
+        self.write(issue_forms.CONFIG_FILE, "contact_links: [")
+        self.assertTrue(issue_forms.check(self.root))
+
     def validate(self):
         return issue_forms.validate_form(self.form)
 

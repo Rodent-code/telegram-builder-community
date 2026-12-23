@@ -19,6 +19,10 @@ DOCUMENT_PAIRS = (
         "devlog/en/0002-core-foundation.md",
         "devlog/ru/0002-core-foundation.md",
     ),
+    (
+        "devlog/en/0003-community-infrastructure.md",
+        "devlog/ru/0003-community-infrastructure.md",
+    ),
 )
 
 REQUIRED_DOCUMENTS = tuple(

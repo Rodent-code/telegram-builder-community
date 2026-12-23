@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -140,12 +141,54 @@ def validate_form(data: object) -> list[str]:
     return errors
 
 
+
+CONFIG_FILE = ".github/ISSUE_TEMPLATE/config.yml"
+
+
+def validate_config(data: object) -> list[str]:
+    errors = []
+
+    if not isinstance(data, dict):
+        return ["Expected a mapping"]
+
+    if data.get("blank_issues_enabled") is not False:
+        errors.append("Blank issues must be disabled")
+
+    links = data.get("contact_links")
+
+    if not isinstance(links, list) or not links:
+        return errors + ["Invalid contact links"]
+
+    for index, link in enumerate(links, start=1):
+        prefix = f"Contact link {index}"
+
+        if not isinstance(link, dict):
+            errors.append(f"{prefix}: Expected a mapping")
+            continue
+
+        for key in ("name", "url", "about"):
+            value = link.get(key)
+
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"{prefix}: Invalid {key}")
+
+        url = link.get("url")
+
+        if isinstance(url, str):
+            parsed = urlsplit(url)
+
+            if parsed.scheme != "https" or not parsed.hostname:
+                errors.append(f"{prefix}: Invalid HTTPS URL")
+
+    return errors
+
+
 def check(root: Path) -> list[str]:
     """Validate required GitHub issue forms."""
     root = root.resolve()
     errors = []
 
-    for filename in REQUIRED_FORMS:
+    for filename in (*REQUIRED_FORMS, CONFIG_FILE):
         path = root / filename
 
         try:
@@ -165,13 +208,19 @@ def check(root: Path) -> list[str]:
                 path.read_text(encoding="utf-8")
             )
 
-            for error in validate_form(data):
+            validator = (
+                validate_config
+                if filename == CONFIG_FILE
+                else validate_form
+            )
+
+            for error in validator(data):
                 errors.append(f"{filename}: {error}")
 
         except yaml.YAMLError:
             errors.append(f"Invalid YAML: {filename}")
 
-        except (OSError, UnicodeError, RuntimeError):
+        except (OSError, UnicodeError, RuntimeError, ValueError):
             errors.append(f"Cannot read form: {filename}")
 
     return errors

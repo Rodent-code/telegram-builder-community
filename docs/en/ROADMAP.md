@@ -10,6 +10,8 @@ approach with defined milestones.
 This roadmap describes planned development priorities,
 not guaranteed release dates or finalized specifications.
 
+[View interactive roadmap](https://github.com/users/Rodent-code/projects/1)
+
 ## Milestones
 
 | Version | Milestone | Status |

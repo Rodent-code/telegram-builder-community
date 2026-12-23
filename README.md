@@ -59,6 +59,9 @@ feature suggestions and project discussions.
 
 The application source code is not currently published.
 
+- [Interactive roadmap](https://github.com/users/Rodent-code/projects/1)
+- [Community discussions](https://github.com/Rodent-code/telegram-builder-community/discussions)
+
 ## Participation
 
 - [Contributing guidelines](CONTRIBUTING.md)

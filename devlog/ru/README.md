@@ -14,6 +14,7 @@ Telegram Builder.
 |---|---|---|
 | 0001 | [Основа проекта](0001-project-foundation.md) | Completed |
 | 0002 | [Основа ядра](0002-core-foundation.md) | Completed |
+| 0003 | [Инфраструктура сообщества](0003-community-infrastructure.md) | Local implementation completed |
 
 ## Политика дневника
 

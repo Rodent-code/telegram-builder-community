@@ -14,6 +14,7 @@ technical decisions, challenges and lessons learned.
 |---|---|---|
 | 0001 | [Project foundation](0001-project-foundation.md) | Completed |
 | 0002 | [Core foundation](0002-core-foundation.md) | Completed |
+| 0003 | [Community infrastructure](0003-community-infrastructure.md) | Local implementation completed |
 
 ## Journal policy
 

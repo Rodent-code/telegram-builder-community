@@ -60,6 +60,9 @@ Telegram Builder создаётся для того, чтобы сделать
 
 Исходный код приложения пока не опубликован.
 
+- [Интерактивная дорожная карта](https://github.com/users/Rodent-code/projects/1)
+- [Обсуждения сообщества](https://github.com/Rodent-code/telegram-builder-community/discussions)
+
 ## Участие в проекте
 
 - [Правила участия](CONTRIBUTING.md)

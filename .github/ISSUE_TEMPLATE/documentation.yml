@@ -1,0 +1,60 @@
+name: Documentation issue
+description: Report documentation or translation problems
+title: "[Docs]: "
+labels:
+  - documentation
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - English
+        - Russian
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: document
+    attributes:
+      label: Affected document
+      placeholder: Document name or link
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue category
+      options:
+        - Incorrect information
+        - Missing information
+        - Translation error
+        - Broken link
+        - Formatting
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked existing issues for duplicates.
+          required: true
+        - label: This report contains no confidential information.
+          required: true
